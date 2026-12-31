@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Cadenas de Droguerías</title>
+  <link rel="manifest" href="manifest-droguerias.json" />
+  <meta name="theme-color" content="#1F7A3D" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/logo-nutresa.png" alt="Nutresa" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-title">Catálogo Cadenas de Droguerías</span>
+        <small>Portafolio Bienestar · precios canal droguerías</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="buscador" placeholder="Buscar por nombre, código o marca..." />
+    <select id="filtro-marca">
+      <option value="">Todas las marcas</option>
+    </select>
+  </div>
+
+  <div class="results-count" id="results-count"></div>
+
+  <main id="grid-container"></main>
+
+  <div class="empty-state" id="empty-state" hidden>
+    No se encontraron productos con esos filtros.
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-content" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>window.CATALOGO_DATA = "data/products-droguerias.json";</script>
+  <script src="js/app.js"></script>
+</body>
+</html>

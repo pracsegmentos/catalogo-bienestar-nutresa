@@ -9,7 +9,7 @@ const money = (n) =>
 
 async function cargarProductos() {
   try {
-    const res = await fetch("data/products.json");
+    const res = await fetch(window.CATALOGO_DATA || "data/products.json");
     state.productos = await res.json();
     poblarFiltros();
     render();
