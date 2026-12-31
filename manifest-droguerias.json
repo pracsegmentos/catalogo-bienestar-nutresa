@@ -1,7 +1,7 @@
 {
-  "name": "Catálogo Cadenas de Droguerías",
-  "short_name": "Droguerías",
-  "description": "Catálogo Bienestar para cadenas de droguerías",
+  "name": "Catálogo Farmacias y Droguerías",
+  "short_name": "Farmacias",
+  "description": "Catálogo Bienestar para cadenas de farmacias y droguerías",
   "start_url": "./droguerias.html",
   "scope": "./",
   "display": "standalone",
