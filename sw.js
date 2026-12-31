@@ -1,4 +1,4 @@
-const VERSION = "v7";
+const VERSION = "v8";
 const SHELL_CACHE = `bienestar-shell-${VERSION}`;
 const IMG_CACHE = `bienestar-imgs-${VERSION}`;
 

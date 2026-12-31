@@ -259,6 +259,19 @@ header.topbar .brand small {
   word-break: break-word;
 }
 
+/* Producto complementario ubicado en otra sección (ej. vinagre en Aceites) */
+.card.card-invitado {
+  background: #FFF8EC;
+  border-color: #E9CFA0;
+}
+.card.card-invitado .tag {
+  background: #F6E3C2;
+  color: #7A4A12;
+}
+.card.card-invitado .precios {
+  background: #FBEFD9;
+}
+
 .card .marca {
   font-size: 0.8rem;
   color: var(--color-text-muted);

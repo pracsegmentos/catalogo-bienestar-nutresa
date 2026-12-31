@@ -47,17 +47,25 @@ function productosFiltrados() {
   });
 }
 
+function esInvitado(p) {
+  return p.seccion && p.seccion !== p.categoria ? 1 : 0;
+}
+
 function porCategorias(productos) {
   const porNombre = (a, b) => (a.nombre || "").localeCompare(b.nombre || "", "es");
   const mapa = new Map();
   productos.forEach((p) => {
-    const cat = p.categoria || "Sin categoría";
+    const cat = p.seccion || p.categoria || "Sin categoría";
     if (!mapa.has(cat)) mapa.set(cat, []);
     mapa.get(cat).push(p);
   });
   return [...mapa.keys()]
     .sort((a, b) => a.localeCompare(b, "es"))
-    .map((cat) => ({ titulo: cat, productos: mapa.get(cat).sort(porNombre) }));
+    .map((cat) => ({
+      titulo: cat,
+      // Los productos "invitados" (con seccion distinta a su categoría) van al final.
+      productos: mapa.get(cat).sort((a, b) => esInvitado(a) - esInvitado(b) || porNombre(a, b)),
+    }));
 }
 
 function agruparProductos(lista) {
@@ -82,7 +90,7 @@ function agruparProductos(lista) {
 
 function tarjetaHtml(p) {
   return `
-    <article class="card" data-codigo="${p.codigo}">
+    <article class="card${esInvitado(p) ? " card-invitado" : ""}" data-codigo="${p.codigo}">
       <div class="card-image">
         <img src="${p.imagen_miniatura || p.imagen}" alt="${p.nombre}" loading="lazy" decoding="async" />
         ${p.nota ? `<span class="nota-badge">${p.nota}</span>` : ""}

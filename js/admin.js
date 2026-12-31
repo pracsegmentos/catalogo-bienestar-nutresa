@@ -276,6 +276,7 @@ async function handleSave(e) {
         codigo,
         nombre: form.nombre.value.trim(),
         categoria: form.categoria.value.trim(),
+        ...(existing?.seccion ? { seccion: existing.seccion } : {}),
         marca: form.marca.value.trim(),
         nota: form.nota.value.trim(),
         imagen: fotoProducto?.path || existing?.imagen || "images/placeholder.svg",
