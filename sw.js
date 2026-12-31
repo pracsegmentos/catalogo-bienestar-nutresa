@@ -1,11 +1,10 @@
-const VERSION = "v10";
+const VERSION = "v11";
 const SHELL_CACHE = `bienestar-shell-${VERSION}`;
 const IMG_CACHE = `bienestar-imgs-${VERSION}`;
 
 const SHELL_FILES = [
   "./",
   "./index.html",
-  "./droguerias.html",
   "./css/style.css",
   "./js/app.js",
   "./manifest.json",
@@ -125,7 +124,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== location.origin) return;
   if (url.pathname.includes("/admin")) return;
 
-  if (url.pathname.endsWith("/data/products.json") || url.pathname.endsWith("/data/products-droguerias.json")) {
+  if (url.pathname.endsWith("/data/products.json")) {
     event.respondWith(networkFirst(req, SHELL_CACHE));
     event.waitUntil(refrescarImagenesSiToca());
     return;
